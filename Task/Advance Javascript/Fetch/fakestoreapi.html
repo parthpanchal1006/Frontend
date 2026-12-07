@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <table border="1">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Username</th>
+        </tr>
+      </thead>
+      <tbody id="data"></tbody>
+    </table>
+
+    <script>
+      fetch("https://fakestoreapi.com/users")
+        .then((res) => res.json())
+        .then((res) => {
+          let data = "";
+
+          res.forEach((user) => {
+            data += `
+            <tr>
+              <td>${user.id}</td>
+              <td>${user.name.firstname} ${user.name.lastname}</td>
+              <td>${user.email}</td>
+              <td>${user.username}</td>
+            </tr>
+          `;
+          });
+
+          document.getElementById("data").innerHTML = data;
+        });
+    </script>
+  </body>
+</html>
