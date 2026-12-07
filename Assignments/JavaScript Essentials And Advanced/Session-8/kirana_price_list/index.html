@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kirana Price List</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        padding: 20px;
+      }
+
+      h1 {
+        text-align: center;
+      }
+
+      .buttons {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      input {
+        padding: 10px;
+        margin: 5px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+      }
+
+      button {
+        padding: 10px 20px;
+        margin: 5px;
+        border: none;
+        border-radius: 5px;
+        color: white;
+        background-color: #2e7d32;
+        cursor: pointer;
+      }
+
+      #removeBtn,
+      #deleteBtn {
+        background-color: #d32f2f;
+      }
+
+      #message {
+        text-align: center;
+        font-weight: bold;
+        color: #333;
+      }
+
+      #priceList {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .card {
+        background-color: white;
+        width: 200px;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px #ccc;
+        text-align: center;
+      }
+
+      .card h2 {
+        color: #2e7d32;
+      }
+
+      .price {
+        font-size: 20px;
+        font-weight: bold;
+        color: #e65100;
+      }
+
+      .low-stock {
+        background-color: red;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-weight: bold;
+        display: inline-block;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Kirana Price List</h1>
+
+    <div class="buttons">
+      <button onclick="addItem()">Add Item</button>
+      <button id="removeBtn" onclick="removeLast()">Remove Last</button>
+
+      <br />
+
+      <input type="text" id="removeName" placeholder="Enter item name" />
+      <button id="deleteBtn" onclick="deleteItem()">Delete Item</button>
+
+      <h3>Update Stock</h3>
+
+      <input type="text" id="updateName" placeholder="Enter item name" />
+
+      <input
+        type="number"
+        id="newShelf"
+        placeholder="New shelf quantity"
+        min="0"
+      />
+
+      <button onclick="updateStock()">Update Stock</button>
+
+      <p id="message"></p>
+    </div>
+
+    <div id="priceList"></div>
+
+    <script src="prices.js"></script>
+  </body>
+</html>
