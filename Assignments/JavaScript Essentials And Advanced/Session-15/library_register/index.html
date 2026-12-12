@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library Register</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        padding: 20px;
+      }
+
+      h1 {
+        text-align: center;
+      }
+
+      .container {
+        max-width: 700px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+      }
+
+      input,
+      select,
+      button {
+        padding: 10px;
+        margin: 8px 0;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      button {
+        background: #2563eb;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: left;
+      }
+
+      th {
+        background: #2563eb;
+        color: white;
+      }
+
+      #message {
+        font-weight: bold;
+        color: green;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Library Register</h1>
+
+      <label>Select Book:</label>
+
+      <select id="bookTitle">
+        <option>The Magic Garden</option>
+        <option>Dream of Stars</option>
+        <option>Hidden World</option>
+        <option>Ocean Secrets</option>
+        <option>Future Mind</option>
+      </select>
+
+      <label>Member Name:</label>
+
+      <input type="text" id="memberName" placeholder="Enter member name" />
+
+      <button onclick="issueBookFromForm()">Issue</button>
+
+      <p id="message"></p>
+
+      <h2>Available Books</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Remaining Copies</th>
+          </tr>
+        </thead>
+
+        <tbody id="bookTable"></tbody>
+      </table>
+    </div>
+
+    <script src="library.js"></script>
+  </body>
+</html>

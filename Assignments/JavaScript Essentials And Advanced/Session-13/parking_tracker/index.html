@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parking Tracker</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f2f2;
+        padding: 30px;
+      }
+
+      .container {
+        background-color: white;
+        max-width: 400px;
+        margin: auto;
+        padding: 20px;
+        border-radius: 10px;
+      }
+
+      input {
+        padding: 10px;
+        width: 90%;
+        margin-bottom: 10px;
+      }
+
+      button {
+        padding: 10px 20px;
+        background-color: green;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+
+      #msg {
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Parking Tracker</h2>
+
+      <input type="text" id="vehicleNo" placeholder="Enter vehicle number" />
+
+      <button id="parkBtn">Park</button>
+
+      <p id="msg"></p>
+
+      <p>Attempts: <span id="attempts">0</span></p>
+
+      <h3>Parked Vehicles</h3>
+      <ul id="vehicleList"></ul>
+    </div>
+
+    <script src="parking.js"></script>
+  </body>
+</html>
