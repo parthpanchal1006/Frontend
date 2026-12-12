@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Revision Checklist</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+      }
+
+      h1 {
+        text-align: center;
+      }
+
+      form {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      input {
+        flex: 1;
+        padding: 10px;
+      }
+
+      button {
+        padding: 10px 15px;
+        cursor: pointer;
+        border: none;
+        background-color: #007bff;
+        color: white;
+        border-radius: 5px;
+        margin: 3px;
+      }
+
+      button:hover {
+        background-color: #0056b3;
+      }
+
+      li {
+        padding: 10px;
+        margin-bottom: 5px;
+        background-color: #eeeeee;
+        border-radius: 5px;
+      }
+
+      #message {
+        color: #333;
+      }
+
+      .filters {
+        margin-bottom: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Revision Checklist</h1>
+
+      <p id="message">Loading checklist...</p>
+
+      <form id="taskForm">
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="Enter new task"
+          required
+        />
+
+        <button type="submit">Add Task</button>
+      </form>
+
+      <div class="filters">
+        <button id="allBtn">All (0)</button>
+        <button id="doneBtn">Done (0)</button>
+        <button id="pendingBtn">Pending (0)</button>
+      </div>
+
+      <ul id="taskList"></ul>
+    </div>
+
+    <script src="checklist.js"></script>
+  </body>
+</html>
