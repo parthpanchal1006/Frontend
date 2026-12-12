@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Validation QA</title>
+
+    <script src="validate.js"></script>
+  </head>
+  <body>
+    <h1>Validation QA Testing</h1>
+
+    <p>Open the browser Console to see the test table.</p>
+
+    <script>
+      const tests = [
+        {
+          input: {
+            title: "",
+            subject: "Maths",
+          },
+          expected: "Title is required",
+        },
+        {
+          input: {
+            title: "AB",
+            subject: "Maths",
+          },
+          expected: "Title must be at least 3 characters",
+        },
+        {
+          input: {
+            title: "A".repeat(61),
+            subject: "Maths",
+          },
+          expected: "Title must not exceed 60 characters",
+        },
+        {
+          input: {
+            title: "Algebra Notes",
+            subject: "",
+          },
+          expected: "Please choose a subject",
+        },
+        {
+          input: {
+            title: "  ABC  ",
+            subject: "Science",
+          },
+          expected: "",
+        },
+        {
+          input: {
+            title: "A".repeat(60),
+            subject: "Maths",
+          },
+          expected: "",
+        },
+      ];
+
+      const results = tests.map(function (test) {
+        const actual = validateForm(test.input);
+
+        return {
+          input: test.input,
+          expected: test.expected,
+          actual: actual,
+          result: actual === test.expected ? "PASS" : "FAIL",
+        };
+      });
+
+      console.table(results);
+    </script>
+  </body>
+</html>

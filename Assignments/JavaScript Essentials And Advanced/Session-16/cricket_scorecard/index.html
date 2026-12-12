@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Scorecard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e3a8a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #1e3a8a;
+            color: white;
+        }
+
+        #summary, #badges {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+        }
+
+        input {
+            padding: 8px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Cricket Scorecard</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Player</th>
+                <th>Runs</th>
+                <th>Balls</th>
+                <th>Strike Rate</th>
+            </tr>
+        </thead>
+
+        <tbody id="scoreTable"></tbody>
+    </table>
+
+    <div id="summary"></div>
+
+    <div id="badges">
+        <h3>Player Search</h3>
+
+        <input type="text" id="searchBox"
+               placeholder="Enter batter name">
+
+        <button onclick="searchBatter()">Search</button>
+
+        <p id="findStatus"></p>
+        <p id="centuryStatus"></p>
+        <p id="ballsStatus"></p>
+    </div>
+
+    <script src="scorecard.js"></script>
+
+</body>
+</html>

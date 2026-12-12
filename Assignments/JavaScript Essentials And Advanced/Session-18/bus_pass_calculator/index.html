@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bus Pass Calculator</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f1f5f9;
+        padding: 30px;
+      }
+
+      .container {
+        max-width: 400px;
+        margin: auto;
+        background-color: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 0 10px #ccc;
+      }
+
+      h2 {
+        text-align: center;
+        color: #1e3a8a;
+      }
+
+      label {
+        display: block;
+        margin-top: 15px;
+      }
+
+      select,
+      input[type="number"] {
+        width: 100%;
+        padding: 10px;
+        margin-top: 8px;
+        box-sizing: border-box;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 20px;
+        background-color: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #1d4ed8;
+      }
+
+      #result {
+        text-align: center;
+        font-size: 20px;
+        font-weight: bold;
+        color: green;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>Bus Pass Calculator</h2>
+
+      <label for="zone">Select Zone:</label>
+      <select id="zone">
+        <option value="1">Zone 1 - ₹400</option>
+        <option value="2">Zone 2 - ₹550</option>
+        <option value="3">Zone 3 - ₹700</option>
+      </select>
+
+      <label for="days">Travel Days:</label>
+      <input type="number" id="days" value="30" min="1" />
+
+      <label>
+        <input type="checkbox" id="student" />
+        Student (25% Discount)
+      </label>
+
+      <button id="calculateBtn">Calculate</button>
+
+      <p id="result"></p>
+    </div>
+
+    <script src="pass.js"></script>
+    <script src="trace_demo.js"></script>
+  </body>
+</html>
