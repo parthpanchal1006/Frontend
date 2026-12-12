@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Resource Shelf QA</title>
+  </head>
+  <body>
+    <h1>Resource Shelf QA Testing</h1>
+
+    <p>Open the Console to see the test results.</p>
+
+    <script type="module">
+      import { validateForm, validateURL } from "./validate.js";
+
+      const tests = [
+        {
+          input: {
+            title: "",
+            subject: "Maths",
+          },
+          expected: "Title is required",
+          actual: function (input) {
+            return validateForm(input);
+          },
+        },
+        {
+          input: {
+            title: "AB",
+            subject: "Maths",
+          },
+          expected: "Title must be at least 3 characters",
+          actual: function (input) {
+            return validateForm(input);
+          },
+        },
+        {
+          input: {
+            title: "A".repeat(61),
+            subject: "Maths",
+          },
+          expected: "Title must not exceed 60 characters",
+          actual: function (input) {
+            return validateForm(input);
+          },
+        },
+        {
+          input: {
+            title: "Algebra Notes",
+            subject: "",
+          },
+          expected: "Please choose a subject",
+          actual: function (input) {
+            return validateForm(input);
+          },
+        },
+        {
+          input: {
+            title: "  ABC  ",
+            subject: "Science",
+          },
+          expected: "",
+          actual: function (input) {
+            return validateForm(input);
+          },
+        },
+        {
+          input: {
+            title: "A".repeat(60),
+            subject: "Maths",
+          },
+          expected: "",
+          actual: function (input) {
+            return validateForm(input);
+          },
+        },
+        {
+          input: "https://example.com/maths",
+          expected: "",
+          actual: function (input) {
+            return validateURL(input);
+          },
+        },
+        {
+          input: "ftp://files.example.com",
+          expected: "Only http or https links are allowed",
+          actual: function (input) {
+            return validateURL(input);
+          },
+        },
+      ];
+
+      const results = tests.map(function (test) {
+        const actual = test.actual(test.input);
+
+        return {
+          input: test.input,
+          expected: test.expected,
+          actual: actual,
+          result: actual === test.expected ? "PASS" : "FAIL",
+        };
+      });
+
+      console.table(results);
+    </script>
+  </body>
+</html>
